@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="theme-color" content="#0a0a0a"> <meta name="description" content="AI Research Assistant Interface">
+    
+    <title>Research Agent | Serenuarez.dev</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/main.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script defer src="/static/chat.js"></script>
+</head>
+<body>
+
+    <div id="root">
+        <header class="nav-header">
+            <h3>Serenuarez.dev</h3>
+            <div class="status-indicator">
+                <span class="online-dot"></span>
+                <span>Agent Online</span>
+            </div>
+        </header>
+
+        <main class="chat-window" id="chat-box">
+            <div class="msg-item">
+                <div class="avatar"><i class="fas fa-cube"></i></div>
+                <div class="msg-content">
+                    Hello. I am your specialized Research Assistant.<br>
+                    I can synthesize information from live web searches and analyze complex topics.<br><br>
+                    <strong>Try asking:</strong>
+                    <ul style="margin: 5px 0 0 15px; padding: 0; opacity: 0.9;">
+                        <li>"Who won the F1 2025 Championship?"</li>
+                        <li>"Explain the history of the Roman Empire."</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <div class="input-area">
+            <form id="chatForm" class="input-container">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    class="input-box" 
+                    placeholder="Type your research topic here..." 
+                    autocomplete="off"
+                    autofocus
+                >
+                <button type="submit" id="sendBtn" aria-label="Send Message">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

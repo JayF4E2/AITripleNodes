@@ -1,0 +1,7 @@
+flask
+langchain
+groq
+langchain_tavily
+langchain_community
+wikipedia
+dotenv

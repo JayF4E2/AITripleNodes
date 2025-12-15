@@ -1,0 +1,178 @@
+/* Theme variables
+  TODO: move to separate file later 
+*/
+:root {
+    --bg: #000;
+    --gray-dark: #0a0a0a;
+    --gray-light: #1a1a1a;
+    --txt: #e5e5e5;
+    --accent: #4ade80;
+    --border-color: #333;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #000; /* fallback */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--txt);
+    overflow: hidden; /* prevent body scroll */
+}
+
+/* Main wrapper */
+#root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--gray-dark);
+    border-right: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    position: relative;
+}
+
+/* Top nav area */
+.nav-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(10, 10, 10, 0.95);
+    /* backdrop-filter: blur(5px); */ /* causing lag on firefox? */
+}
+
+.nav-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.status-indicator {
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
+}
+
+/* Chat container stuff */
+.chat-window {
+    flex: 1;
+    overflow-y: scroll;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-window::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-window::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+.msg-item {
+    display: flex;
+    gap: 12px;
+    max-width: 85%;
+    /* animation: fadeIn 0.2s ease; */
+}
+
+.msg-item.me {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 28px;
+    height: 28px;
+    background: #222;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border: 1px solid #333;
+}
+
+.msg-content {
+    background: #111;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid #222;
+}
+
+/* Override for user bubbles */
+.msg-item.me .msg-content {
+    background: #fff;
+    color: #000;
+    border: none;
+}
+
+/* Code block styling inside messages */
+.msg-content pre {
+    background: #000;
+    padding: 10px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 5px 0;
+}
+
+.msg-content code {
+    font-family: monospace;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* Input area at bottom */
+.input-area {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    background: var(--gray-dark);
+}
+
+.input-box {
+    width: 100%;
+    background: #151515;
+    border: 1px solid #333;
+    padding: 12px;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.input-box:focus {
+    border-color: #555;
+}
+
+/* Mobile fixes */
+@media (max-width: 600px) {
+    #root {
+        border: none;
+        height: 100%; /* Safari mobile fix */
+    }
+    .msg-item {
+        max-width: 95%;
+    }
+}
